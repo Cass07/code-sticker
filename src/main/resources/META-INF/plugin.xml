@@ -1,0 +1,37 @@
+<idea-plugin>
+    <id>code-sticker</id>
+    <name>code-sticker</name>
+    <vendor>code-sticker</vendor>
+    <description><![CDATA[
+        Places image stickers over code in the editor. Stickers follow the code they are anchored to
+        and can be shared with the team through the project's <code>.idea</code> directory.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <!-- WebP 디코더(ImageIO SPI)는 번들 WebP 플러그인이 등록한다. 없으면 PNG·JPEG만 읽는다. -->
+    <depends optional="true" config-file="code-sticker-webp.xml">intellij.webp</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <editorFactoryListener implementation="dev.codesticker.editor.StickerEditorFactoryListener"/>
+        <notificationGroup id="Code Sticker" displayType="BALLOON"/>
+        <postStartupActivity implementation="dev.codesticker.editor.StickerStartupActivity"/>
+        <toolWindow id="Code Sticker" anchor="right" secondary="false" icon="/icons/codeSticker.svg"
+                    factoryClass="dev.codesticker.toolwindow.StickerToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="CodeSticker.AddHere"
+                class="dev.codesticker.actions.AddStickerHereAction"
+                text="Add Sticker Here…"
+                description="Place a sticker image at the clicked point">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action id="CodeSticker.ToggleVisible"
+                class="dev.codesticker.actions.ToggleStickersVisibleAction"
+                text="Show Stickers"
+                description="Show or hide all stickers in the editors of this project"
+                icon="AllIcons.Actions.Show">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

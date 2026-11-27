@@ -1,0 +1,10 @@
+# Gradle / IntelliJ Platform
+.gradle/
+.intellijPlatform/
+.kotlin/
+build/
+out/
+
+# IDE
+.idea/
+*.iml

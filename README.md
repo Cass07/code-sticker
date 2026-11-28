@@ -1,5 +1,7 @@
 # code-sticker
 
+![image](/image/img1.png)
+
 IntelliJ 에디터의 코드 위에 이미지 스티커를 겹쳐 표시하는 플러그인.
 
 ## 환경
@@ -28,7 +30,7 @@ IDE 실행에는 SDK 배포본에 포함된 JetBrains Runtime을 사용한다.
 
 설치된 IDE를 SDK로 쓰려면 `-PlocalIdeaPath="C:/Program Files/JetBrains/IntelliJ IDEA 2026.2.2"`처럼 경로를 넘기거나 `gradle.properties`의 주석을 푼다. 지정하지 않으면 `platformVersion`의 IDE를 내려받는다.
 
-## 저장 위치
+## 데이터 저장 위치
 
 ```
 .idea/code-sticker/              공유: Git에 커밋한다
@@ -80,7 +82,7 @@ IDE 실행에는 SDK 배포본에 포함된 JetBrains Runtime을 사용한다.
 
 측정 결과(`StickerPerformanceTest`, 화면 없는 소프트웨어 렌더링, 2026-11-27):
 
-| 항목 | 결과 | 기준 (plan.md 2.12) |
+| 항목 | 결과 | 기준 |
 | --- | --- | --- |
 | 스크롤 한 프레임에 스티커 레이어가 더하는 그리기 (50개/2000줄) | 0.011 ms | 5 ms 이하 |
 | 같은 조건, 450개 (한 화면에 약 9개) | 0.075 ms | 5 ms 이하 |
